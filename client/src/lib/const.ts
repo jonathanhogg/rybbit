@@ -6,6 +6,8 @@ export const STRIPE_PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE
 
 export const IS_CLOUD = process.env.NEXT_PUBLIC_CLOUD === "true";
 export const LITE_DASHBOARD = process.env.NEXT_PUBLIC_LITE_DASHBOARD === "true";
+export const IS_OIDC_ENABLED = process.env.NEXT_PUBLIC_OIDC_ENABLED === "true";
+export const OIDC_NAME = process.env.NEXT_PUBLIC_OIDC_NAME;
 
 // Time constants
 export const MINUTES_IN_24_HOURS = 24 * 60; // 1440 minutes

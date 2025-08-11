@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
-import { admin, captcha, emailOTP, organization } from "better-auth/plugins";
+import { admin, captcha, emailOTP, organization, genericOAuth } from "better-auth/plugins";
 import { createAccessControl } from "better-auth/plugins/access";
 import { adminAc, defaultStatements, memberAc, ownerAc } from "better-auth/plugins/organization/access";
 import { createOAuthPlugins, getAuthBaseUrl } from "./oauth.js";
@@ -310,6 +310,18 @@ const pluginList = [
         }),
       ]
     : []),
+  genericOAuth({
+    config: [
+      {
+        providerId: "oidc",
+        clientId: process.env.OIDC_CLIENT_ID!,
+        clientSecret: process.env.OIDC_CLIENT_SECRET!,
+        discoveryUrl: process.env.OIDC_DISCOVERY_URL!,
+        redirectURI: process.env.BASE_URL + "/api/auth/oauth2/callback/oidc",
+        scopes: ["openid", "profile", "email", "offline_access"],
+      },
+    ],
+  }),
 ];
 
 // Duck-typed: the api-key plugin can resolve its own copy of APIError.

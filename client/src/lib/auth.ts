@@ -1,5 +1,5 @@
-import { adminClient, organizationClient, emailOTPClient } from "better-auth/client/plugins";
-import { apiKeyClient } from "@better-auth/api-key/client";
+import { adminClient, organizationClient, emailOTPClient, genericOAuthClient } from "better-auth/client/plugins";
+import { apiKeyClient } from "@better-auth/api-key/client"
 import { createAuthClient } from "better-auth/react";
 import { oauthProviderClient } from "@better-auth/oauth-provider/client";
 
@@ -39,6 +39,7 @@ export const authClient = createAuthClient({
     emailOTPClient(),
     apiKeyClient(),
     oauthProviderClient(),
+    genericOAuthClient(),
   ],
   fetchOptions: {
     credentials: "include",
