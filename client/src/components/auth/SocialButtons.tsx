@@ -19,24 +19,13 @@ export function SocialButtons({ onError, callbackURL, mode = "signin", className
 
   if (!(IS_CLOUD || IS_OIDC_ENABLED)) return null;
 
-  const handleSocialAuth = async (provider: "google" | "github" | "twitter") => {
+  const handleSocialAuth = async (provider: "google" | "github" | "twitter" | "oidc") => {
     try {
       await authClient.signIn.social({
         provider,
         ...(callbackURL ? { callbackURL } : {}),
         // For signup flow, new users should also be redirected to the callbackURL
         ...(mode === "signup" && callbackURL ? { newUserCallbackURL: callbackURL } : {}),
-      });
-    } catch (error) {
-      onError(String(error));
-    }
-  };
-
-  const handleOpenIdAuth = async (providerId: "oidc") => {
-    try {
-      await authClient.signIn.oauth2({
-        providerId,
-        ...(callbackURL ? { callbackURL } : {}),
       });
     } catch (error) {
       onError(String(error));
@@ -60,12 +49,7 @@ export function SocialButtons({ onError, callbackURL, mode = "signin", className
         )}
         {IS_OIDC_ENABLED && (
           <>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => handleOpenIdAuth("oidc")}
-              className="transition-all duration-300 hover:bg-muted bg-neutral-800/50 border-neutral-700"
-            >
+            <Button type="button" onClick={() => handleSocialAuth("oidc")} className="h-11">
               <SiOpenid />
               {OIDC_NAME}
             </Button>
